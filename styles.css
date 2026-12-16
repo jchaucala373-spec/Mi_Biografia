@@ -1,0 +1,216 @@
+:root {
+    --primario: #102338;
+    --secundario: #4E8D9C;
+    --fondo: #91eaad;
+    --texto: #cbe44a;
+    --blanco: #efdbdb;
+    --texto-oscuro: #13133a;
+}
+
+/* Selector universal */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Playfair Display", serif;
+}
+/*Selector de tipo - etiquetas html*/
+body {
+    background-color: var(--fondo);
+    color: var(--texto-oscuro);
+    line-height: 1.6; /* 1. Mejora la lectura en biografía y párrafos */
+    padding: 20px;
+}
+
+/* Encabezado */
+header {
+    text-align: center;
+    padding: 24px 16px;
+    background: linear-gradient(135deg, var(--primario), var(--secundario));
+    color: var(--blanco);
+    border-radius: 15px;
+}
+/*Selector de ID*/
+#estudiante {
+    font-family: "Oswald", sans-serif;
+    margin-top: 8px;
+    color: var(--texto);
+    letter-spacing: 0.5px;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background-color: var(--primario);
+    margin: 20px 0;
+    opacity: 0.35; /* 2. Transparencia suave para separadores */
+}
+
+nav {
+    position: sticky;
+    top: 10px;
+    z-index: 100; /* 3. Mantiene la barra encima del contenido al desplazarse */
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* 4. Permite que los enlaces bajen si la pantalla es angosta */
+    gap: 12px;
+    background-color: var(--primario);
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+/* Selector de clase*/
+.nav-biografia,
+.nav-deportes,
+.nav-musica,
+.nav-peliculas,
+.nav-gastronomia {
+    color: var(--texto);
+    text-decoration: none;
+    font-family: "Oswald", sans-serif;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer; /* 5. Indica claramente que el enlace es interactivo */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.25s ease; /* 6. Transición suave */
+}
+
+.nav-biografia:hover,
+.nav-deportes:hover,
+.nav-musica:hover,
+.nav-peliculas:hover,
+.nav-gastronomia:hover {
+    background-color: var(--secundario);
+    color: var(--blanco);
+    transform: translateY(-2px);
+}
+
+.nav-biografia:focus-visible,
+.nav-deportes:focus-visible,
+.nav-musica:focus-visible,
+.nav-peliculas:focus-visible,
+.nav-gastronomia:focus-visible {
+    outline: 3px solid var(--texto); /* 7. Resalta el foco al navegar con teclado */
+    outline-offset: 2px;
+}
+
+/* Secciones principales y bloques de contenido */
+section,
+aside#Biografía,
+#Deportes,
+#Música,
+#Películas,
+#Gastronomía {
+    max-width: 1100px;
+    margin: 0 auto 24px auto;
+    background-color: var(--blanco);
+    padding: 24px;
+    border-radius: 15px;
+    border-top: 5px solid var(--primario);
+    box-shadow: 0 10px 25px rgba(16, 35, 56, 0.15);
+    overflow: hidden; /* 8. Evita que elementos hijos se desborden de la tarjeta */
+    transition: transform 0.3s ease;
+}
+
+h2 {
+    text-align: center;
+    font-size: 24px;
+    color: var(--primario);
+    margin-bottom: 16px;
+    text-decoration: underline;
+}
+
+h3 {
+    color: var(--secundario);
+    margin: 14px 0 8px 0;
+}
+
+ul,
+ol {
+    padding-left: 24px;
+    margin-bottom: 12px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* Tabla de información personal */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+th,
+td {
+    border: 1px solid var(--primario);
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: var(--primario);
+    color: var(--texto);
+    font-family: "Oswald", sans-serif;
+}
+
+/* Desplegables y multimedia */
+summary {
+    font-weight: bold;
+    color: var(--primario);
+    cursor: pointer;
+    padding: 8px 0;
+    transition: opacity 0.25s ease; 
+}
+
+summary:hover {
+    opacity: 0.75;
+}
+
+figure {
+    margin: 14px 0;
+    text-align: center;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3; /* 9. Mantiene una proporción uniforme en las imágenes */
+    object-fit: cover; /* 10. Ajusta la imagen al marco sin deformarla */
+    border-radius: 10px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Excepción para el ícono pequeño de regresar */
+a img[width="50"] {
+    width: 50px;
+    height: 50px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain; 
+}
+
+img:hover {
+    transform: scale(1.02);
+}
+
+figcaption {
+    font-size: 14px;
+    color: var(--primario);
+    margin-top: 6px;
+}
+
+/* Pie de página */
+footer {
+    max-width: 3100px;
+    margin: 24px auto 0 auto;
+    text-align: center;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--primario), var(--secundario));
+    color: var(--blanco);
+    border-radius: 15px;
+}
+
+address {
+    font-style: normal;
+}
